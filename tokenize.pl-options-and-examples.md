@@ -91,5 +91,8 @@ Tokens = [word("example"), spc(" "), word("string"), punct("!"), punct("!"), cnt
 
 ?- tokenize(`Example String!!\n`, Tokens, [pack(true)]).
 Tokens = [word(example, 1), spc(' ', 1), word(string, 1), punct(!, 2), cntrl('\n', 1)] 
+
+?- tokenize(`Example String!!\n`, Tokens, [pack(true), cased(true), spaces(false)]).
+Tokens = [word('Example', 1), word('String', 1), punct(!, 2), cntrl('\n', 1)] 
 ```
  
