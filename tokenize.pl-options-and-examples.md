@@ -1,5 +1,23 @@
 # Examples
 
+## Tokenizing text
+
+```prolog
+?- tokenize(`\tExample  Text.`, Tokens).
+Tokens = [cntrl('\t'), word(example), spc(' '), spc(' '), word(text), punct('.')] 
+
+?- tokenize(`\tExample  Text.`, Tokens, [cntrl(false), pack(true), cased(true)]).
+Tokens = [word('Example', 1), spc(' ', 2), word('Text', 1), punct('.', 1)] 
+
+?- tokenize(`\tExample  Text.`, Tokens), untokenize(Tokens, Text), format('~s~n', [Text]).
+	example  text.
+Tokens = [cntrl('\t'), word(example), spc(' '), spc(' '), word(text), punct('.')],
+Text = [9, 101, 120, 97, 109, 112, 108, 101, 32|...] 
+```
+
+
+## Tokenizing files
+
 Given some file, e.g.,
 
 ```shell
@@ -19,6 +37,8 @@ T = [word("1"), punct("."), spc(" "), word("show"), spc(" "), word("examples"), 
 
 `tokenize_file/2` is the same but with default options.
 
+## Converting tokens to text
+
 Given some list of tokens, we can read them into a list of character codes using
 `untokenize/2`:
 
@@ -29,11 +49,11 @@ Tokens = [word("one"), spc(" "), word("two"), spc(" "), word("three"), spc(" "),
 Codes = [111, 110, 101, 32, 116, 119, 111, 32, 116|...] 
 ```
 
-## Options
+# Options
 
 `tokenize_file/3` and `tokenize/3` both take an option list for their third argument. The two place versions of these predicates are equivalent to calling the three place predicates with an empty list of options, and amount to using the default options. I.e., `tokenize(Text, Tokens)` is equivalent to `tokenize(Text, Tokens, [cased(false), spaces(false), cntrl(true), punct(true), to(atoms), pack(false)])`.
 
-### Available options:
+## Available options:
 
  option name | possible values | description | default |
 -------------|------------|--------------|--------
@@ -44,7 +64,7 @@ punct  | true, false | whether punctuation marks are included as tokens or omitt
 to     | strings, atoms, chars, codes | set the type of representation used by the tokens | atoms
 pack | true, false | whether to pack consecutive occurrences of identical tokens or simply repeat the tokens | false
 
-### Examples of options:
+## Examples of options:
 
 ```prolog
 ?- tokenize(`Example  text!!!`, T).
