@@ -21,18 +21,22 @@ Text = [9, 101, 120, 97, 109, 112, 108, 101, 32|...]
 Given some file, e.g.,
 
 ```shell
-$ cat test.txt
-1. Show examples of tokenizer
-2. Zip files
-3. Upload to the swi-package list!
+$ cat test.txt 
+1. Show examples of tokenizer.
+2. Zip files.
+3. Upload to the SWI-Prolog pack list!
 ```
 
 We can use `tokenize_file/3` to tokenize its contents:
 
 ```prolog
-?- tokenize_file('test.txt', T, [spaces(true), to(strings)]), display(T).
-[word("1"),punct("."),spc(" "),word("show"),spc(" "),word("examples"),spc(" "),word("of"),spc(" "),word("tokenizer"),cntrl("\n"),word("2"),punct("."),spc(" "),word("zip"),spc(" "),word("files"),cntrl("\n"),word("3"),punct("."),spc(" "),word("upload"),spc(" "),word("to"),spc(" "),word("the"),spc(" "),word("swi"),punct("-"),word("package"),spc(" "),word("list"),punct("!"),cntrl("\n")]
-T = [word("1"), punct("."), spc(" "), word("show"), spc(" "), word("examples"), spc(" "), word("of"), spc(...)|...] 
+?- tokenize_file('test.txt', Tokens).
+Tokens = [word('1'), punct('.'), spc(' '), word(show), spc(' '), word(examples),
+spc(' '), word(of), spc(' '), word(tokenizer), punct('.'), cntrl('\n'),
+word('2'), punct('.'), spc(' '), word(zip), spc(' '), word(files), punct('.'),
+cntrl('\n'), word('3'), punct('.'), spc(' '), word(upload), spc(' '), word(to),
+spc(' '), word(the), spc(' '), word(swi), punct(-), word(prolog), spc(' '),
+word(pack), spc(' '), word(list), punct(!), cntrl('\n')]
 ```
 
 `tokenize_file/2` is the same but with default options.
@@ -67,25 +71,25 @@ pack | true, false | whether to pack consecutive occurrences of identical tokens
 ## Examples of options:
 
 ```prolog
-?- tokenize(`Example  text!!!`, T).
-T = [word(example), word(text), punct(!), punct(!), punct(!)] 
+?- tokenize(`Example String!!\n`, Tokens). Tokens = [word(example), spc(' '),
+word(string), punct(!), punct(!), cntrl('\n')]
 
-?- tokenize(`Example  text!!!`, T, [cased(true)]).
-T = [word('Example'), word(text), punct(!), punct(!), punct(!)] 
+?- tokenize(`Example String!!\n`, Tokens, [cased(true)]). Tokens =
+[word('Example'), spc(' '), word('String'), punct(!), punct(!), cntrl('\n')]
 
-?- tokenize(`Example  text!!!`, T, [cased(true), spaces(true)]).
-T = [word('Example'), spc(' '), spc(' '), word(text), punct(!), punct(!), punct(!)] 
+?- tokenize(`Example String!!\n`, Tokens, [spaces(false)]). Tokens =
+[word(example), word(string), punct(!), punct(!), cntrl('\n')]
 
-?- tokenize(`Example  text!!!`, T, [cased(true), spaces(true), punct(false)]).
-T = [word('Example'), spc(' '), spc(' '), word(text)] 
+?- tokenize(`Example String!!\n`, Tokens, [cntrl(false)]). Tokens =
+[word(example), spc(' '), word(string), punct(!), punct(!)]
 
-?- tokenize(`Example  text!!!`, T, [cased(true), spaces(true), pack(true)]).
-T = [word('Example', 1), spc(' ', 2), word(text, 1), punct(!, 3)] 
+?- tokenize(`Example String!!\n`, Tokens, [punct(false)]). Tokens =
+[word(example), spc(' '), word(string), cntrl('\n')]
 
-?- tokenize(`Example  text!!!`, T, [cased(true), spaces(true), pack(true), to(strings)]).
-T = [word("Example", 1), spc(" ", 2), word("text", 1), punct("!", 3)] 
+?- tokenize(`Example String!!\n`, Tokens, [to(strings)]). Tokens =
+[word("example"), spc(" "), word("string"), punct("!"), punct("!"), cntrl("\n")]
 
-?- tokenize(`Example  text!!!`, T, [cased(true), spaces(true), pack(true), to(codes)]).
-T = [word([69, 120, 97, 109, 112, 108, 101], 1), spc([32], 2), word([116, 101, 120, 116], 1), punct([33], 3)]
+?- tokenize(`Example String!!\n`, Tokens, [pack(true)]). Tokens = [word(example,
+1), spc(' ', 1), word(string, 1), punct(!, 2), cntrl('\n', 1)]
 ```
  
