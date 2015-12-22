@@ -71,25 +71,25 @@ pack | true, false | whether to pack consecutive occurrences of identical tokens
 ## Examples of options:
 
 ```prolog
-?- tokenize(`Example String!!\n`, Tokens). Tokens = [word(example), spc(' '),
-word(string), punct(!), punct(!), cntrl('\n')]
+?- tokenize(`Example String!!\n`, Tokens).
+Tokens = [word(example), spc(' '), word(string), punct(!), punct(!), cntrl('\n')] 
 
-?- tokenize(`Example String!!\n`, Tokens, [cased(true)]). Tokens =
-[word('Example'), spc(' '), word('String'), punct(!), punct(!), cntrl('\n')]
+?- tokenize(`Example String!!\n`, Tokens, [cased(true)]).
+Tokens = [word('Example'), spc(' '), word('String'), punct(!), punct(!), cntrl('\n')] 
 
-?- tokenize(`Example String!!\n`, Tokens, [spaces(false)]). Tokens =
-[word(example), word(string), punct(!), punct(!), cntrl('\n')]
+?- tokenize(`Example String!!\n`, Tokens, [spaces(false)]).
+Tokens = [word(example), word(string), punct(!), punct(!), cntrl('\n')] 
 
-?- tokenize(`Example String!!\n`, Tokens, [cntrl(false)]). Tokens =
-[word(example), spc(' '), word(string), punct(!), punct(!)]
+?- tokenize(`Example String!!\n`, Tokens, [cntrl(false)]).
+Tokens = [word(example), spc(' '), word(string), punct(!), punct(!)] 
 
-?- tokenize(`Example String!!\n`, Tokens, [punct(false)]). Tokens =
-[word(example), spc(' '), word(string), cntrl('\n')]
+?- tokenize(`Example String!!\n`, Tokens, [punct(false)]).
+Tokens = [word(example), spc(' '), word(string), cntrl('\n')] 
 
-?- tokenize(`Example String!!\n`, Tokens, [to(strings)]). Tokens =
-[word("example"), spc(" "), word("string"), punct("!"), punct("!"), cntrl("\n")]
+?- tokenize(`Example String!!\n`, Tokens, [to(strings)]).
+Tokens = [word("example"), spc(" "), word("string"), punct("!"), punct("!"), cntrl("\n")] 
 
-?- tokenize(`Example String!!\n`, Tokens, [pack(true)]). Tokens = [word(example,
-1), spc(' ', 1), word(string, 1), punct(!, 2), cntrl('\n', 1)]
+?- tokenize(`Example String!!\n`, Tokens, [pack(true)]).
+Tokens = [word(example, 1), spc(' ', 1), word(string, 1), punct(!, 2), cntrl('\n', 1)] 
 ```
  
