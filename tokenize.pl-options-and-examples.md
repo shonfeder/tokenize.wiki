@@ -55,7 +55,7 @@ Codes = [111, 110, 101, 32, 116, 119, 111, 32, 116|...]
 
 # Options
 
-`tokenize_file/3` and `tokenize/3` both take an option list for their third argument. The two place versions of these predicates are equivalent to calling the three place predicates with an empty list of options, and amount to using the default options. I.e., `tokenize(Text, Tokens)` is equivalent to `tokenize(Text, Tokens, [cased(false), spaces(false), cntrl(true), punct(true), to(atoms), pack(false)])`.
+`tokenize_file/3` and `tokenize/3` both take an option list for their third argument. The two place versions of these predicates are equivalent to calling the three place predicates with an empty list of options, and amount to using the defaults. I.e., `tokenize(Text, Tokens)` is equivalent to `tokenize(Text, Tokens, [cased(false), spaces(false), cntrl(true), punct(true), to(atoms), pack(false)])`.
 
 ## Available options:
 
