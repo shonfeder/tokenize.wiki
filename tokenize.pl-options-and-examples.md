@@ -27,7 +27,7 @@ $ cat test.txt
 3. Upload to the SWI-Prolog pack list!
 ```
 
-We can use `tokenize_file/3` to tokenize its contents:
+We can use `tokenize_file/2` to tokenize its contents:
 
 ```prolog
 ?- tokenize_file('test.txt', Tokens).
@@ -39,7 +39,7 @@ spc(' '), word(the), spc(' '), word(swi), punct(-), word(prolog), spc(' '),
 word(pack), spc(' '), word(list), punct(!), cntrl('\n')]
 ```
 
-`tokenize_file/2` is the same but with default options.
+`tokenize_file/3` is the same but takes a list of options.
 
 ## Converting tokens to text
 
