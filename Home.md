@@ -1,1 +1,1 @@
-Welcome to the tokenize wiki!
+See [the options and examples](https://github.com/shonfeder/tokenize/wiki/tokenize.pl-options-and-examples).
